@@ -7,6 +7,7 @@ import './App.css';
 const AuthModelTab = lazy(() => import('./components/AuthModelTab/AuthModelTab'));
 const TuplesTab = lazy(() => import('./components/TuplesTab/TuplesTab'));
 const QueryTab = lazy(() => import('./components/QueryTab/QueryTab'));
+const TupleTreeTab = lazy(() => import('./components/TupleTreeTab/TupleTreeTab'));
 
 function App() {
   const [activeTab, setActiveTab] = useState(0);
@@ -78,6 +79,7 @@ function App() {
                   <Tab label="Authorization Model" />
                   <Tab label="Tuples" />
                   <Tab label="Query" />
+                  <Tab label="Tuple Tree" />
                 </Tabs>
               </Box>
 
@@ -110,12 +112,20 @@ function App() {
                         authModelId={authModelId}
                       />
                     </Suspense>
-                  ) : (
+                  ) : activeTab === 2 ? (
                     <Suspense fallback={<div>Loading...</div>}>
                       <QueryTab
                         storeId={selectedStoreId}
                         currentModel={authModel}
                         authModelId={authModelId}
+                      />
+                    </Suspense>
+                  ) : (
+                    <Suspense fallback={<div>Loading...</div>}>
+                      <TupleTreeTab
+                        storeId={selectedStoreId}
+                        authModelId={authModelId}
+                        currentModel={authModel}
                       />
                     </Suspense>
                   )}

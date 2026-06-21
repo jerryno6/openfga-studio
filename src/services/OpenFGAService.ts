@@ -118,6 +118,22 @@ export class OpenFGAService {
     }
   }
 
+  static async listAllTuples(storeId: string, maxPages = 50): Promise<RelationshipTuple[]> {
+    const all: RelationshipTuple[] = [];
+    let token: string | undefined;
+    let pages = 0;
+    do {
+      const { tuples, continuation_token } = await this.listTuples(storeId, {
+        page_size: 100,
+        continuation_token: token,
+      });
+      all.push(...tuples);
+      token = continuation_token;
+      pages++;
+    } while (token && pages < maxPages);
+    return all;
+  }
+
   static async writeTuple(storeId: string, tuple: RelationshipTuple, authModelId: string): Promise<void> {
     try {
       // Filter out empty condition parameters
